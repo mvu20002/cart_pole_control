@@ -24,10 +24,10 @@ CONTROLLER_TYPE = 'MPC';
 MODEL_NAME = "DefaultAgent";
 
 % 3. Simulation Settings
-SIM_TIME = 1.0;         % Duration in seconds
+SIM_TIME = 10.0;         % Duration in seconds
 ENABLE_REALTIME = false;  % true: Real-time animation | false: Max speed
-ENABLE_VIDEO = true;     % true: Save simulation as .mp4 | false: No video recording
-ENABLE_PLOT_SAVE = true; % Save result plot (.png/.fig)
+ENABLE_VIDEO = false;     % true: Save simulation as .mp4 | false: No video recording
+ENABLE_PLOT_SAVE = false; % Save result plot (.png/.fig)
 INITIAL_THETA = -20;
 
 
