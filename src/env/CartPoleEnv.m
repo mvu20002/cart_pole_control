@@ -17,22 +17,20 @@ classdef CartPoleEnv < rl.env.MATLABEnvironment
         
         % --- ADVANCED PRECISION REWARD SYSTEM ---
         % 1. Survival bonus: Increased to make staying alive beneficial.
-        RewardForSurvival = 2.0;    % OLD: 1.0 -> NEW: 2.0
+        RewardForSurvival = 2.0;    
+        PenaltyForFalling = -20.0;  
         
-        PenaltyForFalling = -20.0;  % Can remain the same
-        
-        % 2. Position and angle penalties (good settings, can remain)
-        WeightPosition = 2.0;       % 5.0 was a bit harsh; 2.0 is ideal
+        % 2. Position and angle penalties 
+        WeightPosition = 2.0;       
         WeightAngle = 10.0;         
         
         % 3. Velocity penalties (needed for damping; keep low)
         WeightVelocity = 0.1;       
-        WeightAngleVelocity = 0.5;  % 2.0 was too high; it locked the agent
+        WeightAngleVelocity = 0.5; 
         
         % 4. CRITICAL CHANGE: Action penalty
-        % Reduce the cost of using the actuator.
         % Let the agent learn stabilization first; efficiency later.
-        WeightAction = 0.001;       % OLD: 0.05 -> NEW: 0.001
+        WeightAction = 0.002;      
     end
     
     properties
@@ -69,7 +67,7 @@ classdef CartPoleEnv < rl.env.MATLABEnvironment
             
             Force = max(-this.MaxForce, min(this.MaxForce, Action));
             
-            % --- RK4 ENTEGRASYONU ---
+            % --- RK4 INTEGRATION ---
             y = this.State;
             h = this.Ts;
             k1 = this.systemDynamics(y, Force);
@@ -93,13 +91,13 @@ classdef CartPoleEnv < rl.env.MATLABEnvironment
             if IsDone
                 Reward = this.PenaltyForFalling;
             else
-                % Q-matrix terms (state penalties)
+                % state penalties
                 cost_state = (this.WeightPosition * x^2) + ...
                              (this.WeightVelocity * x_dot^2) + ...
                              (this.WeightAngle * theta^2) + ...
                              (this.WeightAngleVelocity * theta_dot^2);
                              
-                % R-matrix term (action penalty)
+                % action penalty
                 cost_action = this.WeightAction * Force^2;
                 
                 % Total reward: Survival bonus minus total cost
@@ -113,7 +111,7 @@ classdef CartPoleEnv < rl.env.MATLABEnvironment
             if isempty(this.Figure) || ~isvalid(this.Figure)
                 this.Figure = figure('Color','w', 'Name', 'RL Visualization', 'Toolbar', 'none', 'Visible', 'on');
                 axes('Parent', this.Figure, 'XLim', [-2.5 2.5], 'YLim', [-0.1 0.8], 'NextPlot', 'add');
-                grid on; xlabel('Position [m]'); title('RL Control);
+                grid on; xlabel('Position [m]'); title('RL Control');
                 plot([-10 10], [0 0], 'k--', 'Tag', 'track');
                 cart_w = 0.4; cart_h = 0.2;
                 patch([-cart_w/2 cart_w/2 cart_w/2 -cart_w/2], [0 0 cart_h cart_h], [0.2 0.5 0.9], 'Tag', 'cart_patch');

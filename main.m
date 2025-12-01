@@ -21,10 +21,10 @@ OPERATION_MODE = 'TEST';
 CONTROLLER_TYPE = 'MPC'; 
 
 % Model Name (load or create a model in path models/MODEL_NAME.mat)
-MODEL_NAME = "NewModel";
+MODEL_NAME = "DefaultAgent";
 
 % 3. Simulation Settings
-SIM_TIME = 12.0;         % Duration in seconds
+SIM_TIME = 1.0;         % Duration in seconds
 ENABLE_REALTIME = false;  % true: Real-time animation | false: Max speed
 ENABLE_VIDEO = true;     % true: Save simulation as .mp4 | false: No video recording
 ENABLE_PLOT_SAVE = true; % Save result plot (.png/.fig)
@@ -67,7 +67,7 @@ elseif strcmp(OPERATION_MODE, 'TEST')
             
         case 'RL'
             fprintf('Task 2: Starting RL (PPO) Agent...\n');
-            modelFile = 'models/DefaultAgent.mat';
+            modelFile = fullfile('models', strcat(MODEL_NAME, '.mat'));
             
             % Check if model exists
             if isfile(modelFile)

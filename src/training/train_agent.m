@@ -1,8 +1,5 @@
 function train_agent(model_name)
     % Task 2 Training Script
-    % Updates: 
-    % - Stops immediately when Episode Reward >= 2900.
-    % - Saves only the final (successful) agent to avoid clutter.
     
     %% 2. Environment & Agent Setup
     env = CartPoleEnv(); 
@@ -31,11 +28,13 @@ function train_agent(model_name)
     trainOpts = rlTrainingOptions(...
         'MaxEpisodes', 5000, ...               
         'MaxStepsPerEpisode', 1500, ...        
-        'ScoreAveragingWindowLength', 50, ...  
+        'ScoreAveragingWindowLength', 100, ...  
         'Plots', "training-progress", ...         
-        'StopTrainingCriteria', "AverageReward", ... % Average waiting; consider instantaneous score
-        'StopTrainingValue', 2000, ...               % Stop as soon as it hits 2900.
-        'SaveAgentCriteria', "none");                % Do not save intermediate checkpoints.
+        'StopTrainingCriteria', "AverageReward", ... 
+        'StopTrainingValue', 2800, ...               
+        'SaveAgentCriteria', "EpisodeReward", ... 
+        'SaveAgentValue', 2990, ...               
+        'SaveAgentDirectory', "models");
     
     %% 4. Start Training
     fprintf('Training Started... Target Reward: 2900\n');
@@ -47,7 +46,7 @@ function train_agent(model_name)
     if ~exist(folderName, 'dir'), mkdir(folderName); end
     
     % Ensure incoming model name is a string
-    baseName = string(model_name); 
+    baseName = model_name; 
     fileName = baseName + ".mat";
     fullPath = fullfile(folderName, fileName);
     
